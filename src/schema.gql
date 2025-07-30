@@ -1,0 +1,93 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Image {
+  url: String!
+  width: Float
+  height: Float
+}
+
+type Track {
+  id: String!
+  name: String!
+  images: [Image!]!
+}
+
+type Playlist {
+  _id: ID!
+  name: String!
+  songs: [Track!]!
+  userId: String!
+}
+
+type User {
+  userId: String!
+  access_token: String!
+}
+
+type ImageDTO {
+  url: String!
+  height: Int
+  width: Int
+}
+
+type TrackDTO {
+  id: String!
+  name: String!
+  images: [ImageDTO!]
+}
+
+type Query {
+  playlists: [Playlist!]!
+  findOnePlaylist(id: String!): Playlist!
+  searchSpotify(searchSongInput: SearchSongInput!): [TrackDTO!]!
+}
+
+input SearchSongInput {
+  query: String!
+  type: String! = "track"
+}
+
+type Mutation {
+  createPlaylist(createPlaylistInput: CreatePlaylistInput!): Playlist!
+  updatePlaylist(id: String!, updatePlaylistInput: CreatePlaylistInput!): Playlist!
+  removePlaylist(id: String!): [Playlist!]!
+  addTrackToPlaylist(id: String!, song: TrackInputDTO!): Playlist!
+  removeTrackFromPlaylist(id: String!, songId: String!): Playlist!
+  signup(signupInput: SignupInput!): User!
+  signin(credentials: LoginDto!): User!
+}
+
+input CreatePlaylistInput {
+  name: String!
+  songs: [SongInput!]! = []
+}
+
+input SongInput {
+  id: String!
+  name: String!
+}
+
+input TrackInputDTO {
+  id: String!
+  name: String!
+  images: [ImageInputDTO!]
+}
+
+input ImageInputDTO {
+  url: String!
+  height: Int
+  width: Int
+}
+
+input SignupInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input LoginDto {
+  email: String!
+  password: String!
+}
