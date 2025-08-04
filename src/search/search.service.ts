@@ -80,6 +80,9 @@ export class SearchService {
     const tracks: TrackDTO[] = response.data.tracks.items.map((item) => ({
       id: item.id,
       name: item.name,
+      artist: item.artists.map((singer) => singer.name).join(', '),
+      duration: item.duration_ms,
+      album: item.album ? item.album?.name : '',
       images: item.album && item.album.images ? item.album.images : [],
     }));
     console.log('Mapped tracks:', tracks);

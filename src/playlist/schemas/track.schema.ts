@@ -9,6 +9,18 @@ export class Track {
   @Prop()
   name: string;
 
+  @Prop()
+  possition: number;
+
+  @Prop()
+  artist: string;
+
+  @Prop()
+  album: string;
+
+  @Prop()
+  duration: number;
+
   @Prop({ default: [] })
   images: Image[];
 }

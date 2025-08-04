@@ -1,5 +1,5 @@
 import { Prop, Schema } from '@nestjs/mongoose';
-import { IImage } from 'src/search/dto/image.dto';
+import { IImage } from 'src/playlist/dto/image.dto';
 
 @Schema()
 export class Image implements IImage {

@@ -12,6 +12,9 @@ export class Playlist {
   @Prop({ required: true })
   name: string;
 
+  @Prop()
+  description: string;
+
   @Prop({ default: [] })
   songs: Track[];
 

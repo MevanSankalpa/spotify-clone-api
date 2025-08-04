@@ -2,7 +2,7 @@ import { Resolver, Query, Mutation, Args, Context } from '@nestjs/graphql';
 import { PlaylistService } from './playlist.service';
 import { Playlist } from './entities/playlist.entity';
 import { CreatePlaylistInput } from './dto/create-playlist.input';
-import { TrackInputDTO } from 'src/search/dto/track-input.dto';
+import { TrackInputDTO } from 'src/playlist/dto/add-track.input';
 
 @Resolver(() => Playlist)
 export class PlaylistResolver {
@@ -70,5 +70,15 @@ export class PlaylistResolver {
     @Context() context,
   ): Promise<Playlist | null> {
     return this.playlistService.removeTrackFromPlaylist(id, songId, context);
+  }
+
+  @Mutation(() => Playlist)
+  async reArrangeSongs(
+    @Args('id') id: string,
+    @Args('songId') songId: string,
+    @Args('possition') possition: number,
+    @Context() context,
+  ): Promise<Playlist | null> {
+    return this.playlistService.rearrangeTrack(id, songId, possition, context);
   }
 }
