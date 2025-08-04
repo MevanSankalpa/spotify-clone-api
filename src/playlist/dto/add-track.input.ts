@@ -1,5 +1,5 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { ImageInputDTO } from './image-input.dto';
+import { ImageInputDTO } from './add-image.input';
 
 @InputType()
 export class TrackInputDTO {
@@ -8,6 +8,15 @@ export class TrackInputDTO {
 
   @Field()
   name: string;
+
+  @Field()
+  artist: string;
+
+  @Field()
+  album: string;
+
+  @Field()
+  duration: number;
 
   @Field(() => [ImageInputDTO], { nullable: true })
   images: ImageInputDTO[];

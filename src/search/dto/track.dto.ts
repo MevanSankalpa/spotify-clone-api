@@ -1,5 +1,5 @@
 import { ObjectType, Field } from '@nestjs/graphql';
-import { ImageDTO } from './image.dto';
+import { ImageDTO } from 'src/playlist/dto/image.dto';
 
 @ObjectType()
 export class TrackDTO {
@@ -8,6 +8,15 @@ export class TrackDTO {
 
   @Field()
   name: string;
+
+  @Field()
+  artist: string;
+
+  @Field()
+  album: string;
+
+  @Field()
+  duration: number;
 
   @Field(() => [ImageDTO], { nullable: true })
   images: ImageDTO[];

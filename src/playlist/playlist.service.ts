@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Playlist, PlaylistDocument } from './schemas/playlist.schema';
+import { Track } from './schemas/track.schema';
 import { Model } from 'mongoose';
 import { CreatePlaylistInput } from './dto/create-playlist.input';
-import { TrackInputDTO } from 'src/search/dto/track-input.dto';
+import { TrackInputDTO } from 'src/playlist/dto/add-track.input';
 import { v4 as uuidv4 } from 'uuid';
 import { AuthService } from 'src/auth/auth.service';
 
@@ -19,8 +20,6 @@ export class PlaylistService {
     context: { req: { headers: { authorization: string } } },
   ): Promise<Playlist> {
     const user = await this.authService.validateUser(context);
-
-    console.log('User details:', user);
 
     const playlistId = uuidv4();
     const newPlatlist = new this.playlistModel({
@@ -38,8 +37,6 @@ export class PlaylistService {
 
     const userId = user._id;
 
-    console.log('User details:', user);
-
     return this.playlistModel.find({ userId }).exec();
   }
 
@@ -50,8 +47,6 @@ export class PlaylistService {
     },
   ): Promise<Playlist | null> {
     const user = await this.authService.validateUser(context);
-
-    console.log('User details:', user);
 
     const list = await this.playlistModel
       .findOne({ _id: id, userId: user._id })
@@ -72,8 +67,6 @@ export class PlaylistService {
     },
   ): Promise<Playlist | null> {
     const user = await this.authService.validateUser(context);
-
-    console.log('User details:', user);
 
     const updated = await this.playlistModel
       .findOneAndUpdate({ userId: user._id, _id }, updatePlaylistInput, {
@@ -112,8 +105,6 @@ export class PlaylistService {
   ): Promise<Playlist | null> {
     const user = await this.authService.validateUser(context);
 
-    console.log('User details:', user);
-
     const playlist = await this.playlistModel
       .findOne({ userId: user._id, _id })
       .exec();
@@ -123,7 +114,15 @@ export class PlaylistService {
     if (!playlist.songs) {
       playlist.songs = [];
     }
-    playlist.songs.push({ ...song, images: song.images || [] });
+
+    const possition = playlist.songs.length + 1;
+
+    const exists = playlist.songs.some((track) => track.id === song.id);
+    if (exists) {
+      throw new Error('Song is already in the list');
+    }
+
+    playlist.songs.push({ ...song, images: song.images || [], possition });
     return playlist.save();
   }
 
@@ -136,8 +135,6 @@ export class PlaylistService {
   ): Promise<Playlist | null> {
     const user = await this.authService.validateUser(context);
 
-    console.log('User details:', user);
-
     const playlist = await this.playlistModel
       .findOne({ userId: user._id, _id })
       .exec();
@@ -148,6 +145,56 @@ export class PlaylistService {
       throw new Error('No songs in playlist');
     }
     playlist.songs = playlist.songs.filter((song) => song.id !== songId);
+    return playlist.save();
+  }
+
+  async rearrangeTrack(
+    _id: string,
+    songID: string,
+    possition: number,
+    context: { req: { headers: { authorization: string } } },
+  ): Promise<Playlist | null> {
+    const user = await this.authService.validateUser(context);
+
+    const playlist = await this.playlistModel
+      .findOne({ userId: user._id, _id })
+      .exec();
+    if (!playlist) {
+      throw new Error('Playlist not found');
+    }
+
+    const selectedSong = playlist.songs.find((song) => song.id == songID);
+
+    if (!selectedSong) {
+      throw new Error('The song cannot be idetified.');
+    }
+
+    playlist.songs = playlist.songs
+      .map((song) => {
+        if (song.id == songID) {
+          return { ...song, possition };
+        } else if (selectedSong.possition > possition) {
+          if (
+            possition <= song.possition &&
+            song.possition < selectedSong.possition
+          ) {
+            return { ...song, possition: song.possition + 1 };
+          } else {
+            return song;
+          }
+        } else {
+          if (
+            possition >= song.possition &&
+            song.possition > selectedSong.possition
+          ) {
+            return { ...song, possition: song.possition - 1 };
+          } else {
+            return song;
+          }
+        }
+      })
+      .filter((s): s is Track => s !== undefined);
+
     return playlist.save();
   }
 }

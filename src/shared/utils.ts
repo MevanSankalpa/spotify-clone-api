@@ -1,5 +1,5 @@
 import { Image } from 'src/playlist/schemas/image.schema';
-import { ImageDTO } from 'src/search/dto/image.dto';
+import { ImageDTO } from 'src/playlist/dto/image.dto';
 
 export function generateRandomString(length: number): string {
   const chars =

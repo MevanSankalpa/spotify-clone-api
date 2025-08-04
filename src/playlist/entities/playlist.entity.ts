@@ -20,6 +20,18 @@ export class Track {
   @Field()
   name: string;
 
+  @Field()
+  possition: number;
+
+  @Field()
+  artist: string;
+
+  @Field()
+  album: string;
+
+  @Field()
+  duration: number;
+
   @Field(() => [Image])
   images: Image[];
 }
@@ -31,6 +43,9 @@ export class Playlist {
 
   @Field()
   name: string;
+
+  @Field()
+  description: string;
 
   @Field(() => [Track])
   songs: Track[];

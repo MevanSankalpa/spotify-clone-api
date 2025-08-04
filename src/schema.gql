@@ -11,12 +11,17 @@ type Image {
 type Track {
   id: String!
   name: String!
+  possition: Float!
+  artist: String!
+  album: String!
+  duration: Float!
   images: [Image!]!
 }
 
 type Playlist {
   _id: ID!
   name: String!
+  description: String!
   songs: [Track!]!
   userId: String!
 }
@@ -35,6 +40,9 @@ type ImageDTO {
 type TrackDTO {
   id: String!
   name: String!
+  artist: String!
+  album: String!
+  duration: Float!
   images: [ImageDTO!]
 }
 
@@ -55,23 +63,32 @@ type Mutation {
   removePlaylist(id: String!): [Playlist!]!
   addTrackToPlaylist(id: String!, song: TrackInputDTO!): Playlist!
   removeTrackFromPlaylist(id: String!, songId: String!): Playlist!
+  reArrangeSongs(id: String!, songId: String!, possition: Float!): Playlist!
   signup(signupInput: SignupInput!): User!
   signin(credentials: LoginDto!): User!
 }
 
 input CreatePlaylistInput {
   name: String!
+  description: String!
   songs: [SongInput!]! = []
 }
 
 input SongInput {
   id: String!
   name: String!
+  possition: Float!
+  artist: String!
+  album: String!
+  duration: Float!
 }
 
 input TrackInputDTO {
   id: String!
   name: String!
+  artist: String!
+  album: String!
+  duration: Float!
   images: [ImageInputDTO!]
 }
 
