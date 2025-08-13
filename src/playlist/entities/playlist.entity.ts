@@ -21,7 +21,7 @@ export class Track {
   name: string;
 
   @Field()
-  possition: number;
+  position: number;
 
   @Field()
   artist: string;

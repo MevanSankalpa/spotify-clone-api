@@ -81,7 +81,7 @@ export class AuthService {
     };
   }
 
-  async validatToken(access_token: string): Promise<User | null> {
+  async validateToken(access_token: string): Promise<User | null> {
     try {
       const decoded = await this.jwtService.verifyAsync<{ sub: string }>(
         access_token,
@@ -109,7 +109,7 @@ export class AuthService {
       throw new UnauthorizedException('No access token provided');
     }
 
-    const user = await this.validatToken(access_token);
+    const user = await this.validateToken(access_token);
     if (!user) {
       throw new UnauthorizedException('Invalid access token');
     }

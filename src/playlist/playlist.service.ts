@@ -115,14 +115,14 @@ export class PlaylistService {
       playlist.songs = [];
     }
 
-    const possition = playlist.songs.length + 1;
+    const position = playlist.songs.length + 1;
 
     const exists = playlist.songs.some((track) => track.id === song.id);
     if (exists) {
       throw new Error('Song is already in the list');
     }
 
-    playlist.songs.push({ ...song, images: song.images || [], possition });
+    playlist.songs.push({ ...song, images: song.images || [], position });
     return playlist.save();
   }
 
@@ -151,7 +151,7 @@ export class PlaylistService {
   async rearrangeTrack(
     _id: string,
     songID: string,
-    possition: number,
+    position: number,
     context: { req: { headers: { authorization: string } } },
   ): Promise<Playlist | null> {
     const user = await this.authService.validateUser(context);
@@ -172,22 +172,22 @@ export class PlaylistService {
     playlist.songs = playlist.songs
       .map((song) => {
         if (song.id == songID) {
-          return { ...song, possition };
-        } else if (selectedSong.possition > possition) {
+          return { ...song, position };
+        } else if (selectedSong.position > position) {
           if (
-            possition <= song.possition &&
-            song.possition < selectedSong.possition
+            position <= song.position &&
+            song.position < selectedSong.position
           ) {
-            return { ...song, possition: song.possition + 1 };
+            return { ...song, position: song.position + 1 };
           } else {
             return song;
           }
         } else {
           if (
-            possition >= song.possition &&
-            song.possition > selectedSong.possition
+            position >= song.position &&
+            song.position > selectedSong.position
           ) {
-            return { ...song, possition: song.possition - 1 };
+            return { ...song, position: song.position - 1 };
           } else {
             return song;
           }

@@ -9,7 +9,7 @@ export class SongInput {
   name: string;
 
   @Field()
-  possition: number;
+  position: number;
 
   @Field()
   artist: string;

@@ -76,9 +76,9 @@ export class PlaylistResolver {
   async reArrangeSongs(
     @Args('id') id: string,
     @Args('songId') songId: string,
-    @Args('possition') possition: number,
+    @Args('position') position: number,
     @Context() context,
   ): Promise<Playlist | null> {
-    return this.playlistService.rearrangeTrack(id, songId, possition, context);
+    return this.playlistService.rearrangeTrack(id, songId, position, context);
   }
 }

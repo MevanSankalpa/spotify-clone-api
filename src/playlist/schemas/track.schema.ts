@@ -10,7 +10,7 @@ export class Track {
   name: string;
 
   @Prop()
-  possition: number;
+  position: number;
 
   @Prop()
   artist: string;
